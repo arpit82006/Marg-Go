@@ -1,0 +1,61 @@
+# ==============================================================================
+# Rack It Up (UTIS + Road Hazard Vision) — Root .gitignore
+# ==============================================================================
+
+# Environments & secrets (keep .env.example templates tracked)
+.env
+.env.local
+.env.*.local
+*.local
+!.env.example
+!frontend/frontend/.env.example
+
+# Python virtual environments & bytecode caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Node dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.tools/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Large ML weights, raw video/datasets & generated GTFS JSON artifacts
+# (GTFS route JSONs are regenerated locally via `npm run preprocess:gtfs`)
+backend/*.pt
+backend/weights/
+backend/runs/
+backend/datasets/
+backend/*.mp4
+backend/detections.csv
+frontend/data/gtfs/*.txt
+frontend/frontend/public/data/pmpml-routes.json
+frontend/dataset/routes.json
+
+# Duplicate nested repository clone
+backend/Marg_Go/
+
+# OS & IDE clutter (retain shared .vscode/settings.json & extensions.json)
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+
+backend/detections.csv

@@ -1,0 +1,5 @@
+train: C:/urban tracking system/datasets/road_hazards/dataset/dataset/train/images
+val: C:/urban tracking system/datasets/road_hazards/dataset/dataset/valid/images
+
+nc: 3
+names: ['pothole', 'crack', 'open_manhole']

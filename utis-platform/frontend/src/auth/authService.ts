@@ -1,4 +1,5 @@
 import { AUTH_CONFIG } from './authConfig';
+import { IS_STATIC_PRODUCTION_MODE } from '../services/apiClient';
 import { UserProfile } from '../types';
 
 /**
@@ -67,6 +68,7 @@ class AuthService {
    * Asynchronously verify session token against backend
    */
   private async verifyBackendSession(token: string): Promise<void> {
+    if (IS_STATIC_PRODUCTION_MODE) return;
     try {
       const response = await fetch(`${AUTH_CONFIG.API_BASE}/session`, {
         method: 'GET',
@@ -107,47 +109,52 @@ class AuthService {
       };
     }
 
-    // 1. Try Backend REST API Authentication first
-    try {
-      const response = await fetch(`${AUTH_CONFIG.API_BASE}/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: cleanUser, password: cleanPass })
-      });
+    // 1. Try Backend REST API Authentication first (when live backend is configured or running locally)
+    if (!IS_STATIC_PRODUCTION_MODE) {
+      try {
+        const response = await fetch(`${AUTH_CONFIG.API_BASE}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: cleanUser, password: cleanPass })
+        });
 
-      const data = await response.json();
+        const contentType = response.headers.get('content-type') || '';
+        const data = contentType.toLowerCase().includes('application/json')
+          ? await response.json()
+          : null;
 
-      if (response.ok && data.success) {
-        const authenticatedUser: UserProfile = {
-          ...AUTH_CONFIG.DEFAULT_OFFICER_PROFILE,
-          ...(data.user || {})
-        };
+        if (response.ok && data?.success) {
+          const authenticatedUser: UserProfile = {
+            ...AUTH_CONFIG.DEFAULT_OFFICER_PROFILE,
+            ...(data.user || {})
+          };
 
-        this.currentUser = authenticatedUser;
-        this.token = data.token || 'utis_sess_' + Date.now();
+          this.currentUser = authenticatedUser;
+          this.token = data.token || 'utis_sess_' + Date.now();
 
-        try {
-          sessionStorage.setItem(
-            AUTH_CONFIG.SESSION_STORAGE_KEY,
-            JSON.stringify(authenticatedUser)
-          );
-          sessionStorage.setItem(AUTH_CONFIG.SESSION_TOKEN_KEY, this.token || '');
-        } catch {
-          // Ignore storage quota errors
+          try {
+            sessionStorage.setItem(
+              AUTH_CONFIG.SESSION_STORAGE_KEY,
+              JSON.stringify(authenticatedUser)
+            );
+            sessionStorage.setItem(AUTH_CONFIG.SESSION_TOKEN_KEY, this.token || '');
+          } catch {
+            // Ignore storage quota errors
+          }
+
+          return {
+            success: true,
+            user: authenticatedUser
+          };
+        } else if ((response.status === 401 || response.status === 400) && data) {
+          return {
+            success: false,
+            error: data.message || 'Invalid username or password. Please try again.'
+          };
         }
-
-        return {
-          success: true,
-          user: authenticatedUser
-        };
-      } else if (response.status === 401 || response.status === 400) {
-        return {
-          success: false,
-          error: data.message || 'Invalid username or password. Please try again.'
-        };
+      } catch {
+        // Backend server not running - execute resilient standalone verification
       }
-    } catch {
-      // Backend server not running - execute resilient standalone verification
     }
 
     // 2. Standalone / Prototype Authentication Fallback
@@ -191,8 +198,8 @@ class AuthService {
   public async logout(): Promise<void> {
     const currentToken = this.token;
 
-    // Invalidate session on backend if token exists
-    if (currentToken) {
+    // Invalidate session on backend if live backend exists
+    if (currentToken && !IS_STATIC_PRODUCTION_MODE) {
       try {
         await fetch(`${AUTH_CONFIG.API_BASE}/logout`, {
           method: 'POST',

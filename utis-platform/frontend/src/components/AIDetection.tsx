@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AI_DETECTION_CATEGORIES, URBAN_OBSERVATIONS } from '../data/mockData';
 import { useApp } from '../context/AppContext';
-import { apiClient } from '../services/apiClient';
+import { apiClient, IS_STATIC_PRODUCTION_MODE } from '../services/apiClient';
 import {
   Activity,
   Zap,
@@ -412,6 +412,28 @@ export const AIDetection: React.FC<AIDetectionProps> = ({
                 gap: '14px'
               }}
             >
+              {IS_STATIC_PRODUCTION_MODE && (
+                <div
+                  style={{
+                    backgroundColor: '#FFFBEB',
+                    border: '1px solid #FDE68A',
+                    borderRadius: 'var(--radius-sm)',
+                    padding: '10px 12px',
+                    color: '#92400E',
+                    fontSize: '12px',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '8px',
+                    lineHeight: 1.45
+                  }}
+                >
+                  <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px', color: '#D97706' }} />
+                  <div>
+                    <strong>Static Preview Mode:</strong> No live <code>VITE_API_BASE_URL</code> backend is configured, so bundled road observations are active while live YOLOv8 image scanning requires connecting <code>utis-platform/backend</code> (:5000) and <code>vision-service</code> (:5001).
+                  </div>
+                </div>
+              )}
+
               {/* Corridor Selector */}
               <div>
                 <label

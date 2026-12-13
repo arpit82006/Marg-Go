@@ -16,7 +16,6 @@ dist-ssr
 .env.*.local
 *.local
 !.env.example
-public/data/pmpml-routes.json
 
 # Editor directories and files
 .vscode/*

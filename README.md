@@ -71,6 +71,17 @@ Open **`http://localhost:5173`** in your browser to access the UTIS dashboard.
 
 ---
 
+## Live Deployment (Vercel)
+
+The React + Vite frontend (`./utis-platform/frontend`) deploys standalone on Vercel without requiring local Express (`:5000`) or Python (`:5001`) servers:
+
+* **Vercel Root Directory:** `utis-platform/frontend`
+* **Build & Output:** `npm run build` → `dist` (configured in `./utis-platform/frontend/vercel.json` with SPA client-side routing rewrites `/(.*) -> /index.html`).
+* **Bundled Transit Data:** `./utis-platform/frontend/public/data/pmpml-routes.json` is tracked and bundled so all **346 PMPML GTFS routes** render out of the box.
+* **Optional `VITE_API_BASE_URL`:** Leave unset on Vercel to run cleanly on bundled fleet, demand, traffic, and observation datasets without failed API console errors; set it to a hosted UTIS Express gateway URL (`https://.../api`) to enable live telemetry and **Scan Road Image** inference.
+
+---
+
 ## Module Documentation
 
 * **[`./utis-platform/README.md`](./utis-platform/README.md)** — React 19 UI architecture, GTFS preprocessing (`preprocess-gtfs.mjs`), Express gateway endpoints, Vite `/api` proxy configuration, and unified fleet statistics.

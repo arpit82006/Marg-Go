@@ -33,8 +33,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Large ML weights, raw video/datasets & generated GTFS JSON artifacts
-# (GTFS route JSONs are regenerated locally via `npm run preprocess:gtfs`)
+# Large ML weights, raw video/datasets & generated backend route JSON artifacts
+# (utis-platform/frontend/public/data/pmpml-routes.json stays tracked for Vercel static fallback)
 vision-service/*.pt
 vision-service/weights/
 vision-service/runs/
@@ -44,7 +44,6 @@ vision-service/*.mp4
 vision-service/detections.csv
 desktop.ini
 utis-platform/data/gtfs/*.txt
-utis-platform/frontend/public/data/pmpml-routes.json
 utis-platform/dataset/routes.json
 
 # Duplicate nested repository clone

@@ -23,9 +23,8 @@ pnpm-debug.log*
 *.local
 !.env.example
 
-# Raw GTFS feeds & generated route JSON datasets (regenerated via npm run preprocess:gtfs)
+# Raw GTFS feeds & backend dataset routes JSON (public/data/pmpml-routes.json is tracked for Vercel deployment)
 data/gtfs/*.txt
-frontend/public/data/pmpml-routes.json
 dataset/routes.json
 
 # IDEs & System files

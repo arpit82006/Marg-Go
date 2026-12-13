@@ -1,5 +1,5 @@
 # ==============================================================================
-# Rack It Up (UTIS + Road Hazard Vision) — Root .gitignore
+# UTIS + Road Hazard Vision — Root .gitignore
 # ==============================================================================
 
 # Environments & secrets (keep .env.example templates tracked)
@@ -8,7 +8,7 @@
 .env.*.local
 *.local
 !.env.example
-!frontend/frontend/.env.example
+!utis-platform/frontend/.env.example
 
 # Python virtual environments & bytecode caches
 .venv/
@@ -35,18 +35,20 @@ pnpm-debug.log*
 
 # Large ML weights, raw video/datasets & generated GTFS JSON artifacts
 # (GTFS route JSONs are regenerated locally via `npm run preprocess:gtfs`)
-backend/*.pt
-backend/weights/
-backend/runs/
-backend/datasets/
-backend/*.mp4
-backend/detections.csv
-frontend/data/gtfs/*.txt
-frontend/frontend/public/data/pmpml-routes.json
-frontend/dataset/routes.json
+vision-service/*.pt
+vision-service/weights/
+vision-service/runs/
+vision-service/datasets
+vision-service/datasets/
+vision-service/*.mp4
+vision-service/detections.csv
+desktop.ini
+utis-platform/data/gtfs/*.txt
+utis-platform/frontend/public/data/pmpml-routes.json
+utis-platform/dataset/routes.json
 
 # Duplicate nested repository clone
-backend/Marg_Go/
+vision-service/Marg_Go/
 
 # OS & IDE clutter (retain shared .vscode/settings.json & extensions.json)
 .DS_Store
@@ -57,5 +59,3 @@ Thumbs.db
 !.vscode/extensions.json
 *.swp
 *.swo
-
-backend/detections.csv

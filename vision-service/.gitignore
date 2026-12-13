@@ -1,0 +1,32 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Environments & logs
+.env
+.env.local
+.env.*.local
+*.log
+
+# ML weights, training runs, raw media, logs & datasets
+*.pt
+weights/
+runs/
+datasets/
+*.mp4
+detections.csv
+
+# Duplicate nested repo clone
+Marg_Go/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
